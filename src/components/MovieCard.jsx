@@ -1,10 +1,13 @@
 export default function MovieCard({
+  id,
   title,
   poster,
   year,
   genre,
   rating,
   watched,
+  onToggleWatched,
+  onDelete,
 }) {
   return (
     <div className="card bg-base-100 shadow-xl">
@@ -37,14 +40,27 @@ export default function MovieCard({
 
         <div className="card-actions justify-end mt-2">
           {watched ? (
-            <span className="badge badge-success">
+            <button
+              className="badge badge-success"
+              onClick={() => onToggleWatched(id)}
+            >
               Watched ✓
-            </span>
+            </button>
           ) : (
-            <span className="badge badge-ghost">
+            <button
+              className="badge badge-ghost"
+              onClick={() => onToggleWatched(id)}
+            >
               Unwatched
-            </span>
+            </button>
           )}
+
+          <button
+            className="btn btn-error btn-sm"
+            onClick={() => onDelete(id)}
+          >
+            Delete
+          </button>
         </div>
       </div>
     </div>

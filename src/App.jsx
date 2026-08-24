@@ -1,8 +1,30 @@
+import { useState } from "react";
 import Layout from "./layouts/Layout";
 import MovieList from "./components/MovieList";
-import movies from "./data/movies";
+import AddMovieForm from "./components/AddMovieForm";
+import initialMovies from "./data/movies";
 
 export default function App() {
+  const [movies, setMovies] = useState(initialMovies);
+
+  const handleAddMovie = (newMovie) => {
+    setMovies([...movies, newMovie]);
+  };
+
+  const handleToggleWatched = (id) => {
+    setMovies(
+      movies.map((movie) =>
+        movie.id === id
+          ? { ...movie, watched: !movie.watched }
+          : movie
+      )
+    );
+  };
+
+  const handleDeleteMovie = (id) => {
+    setMovies(movies.filter((movie) => movie.id !== id));
+  };
+
   return (
     <Layout>
       <div className="mb-6">
@@ -11,7 +33,14 @@ export default function App() {
           A collection of movies I've watched and want to watch.
         </p>
       </div>
-      <MovieList movies={movies} />
+
+      <AddMovieForm onAddMovie={handleAddMovie} />
+
+      <MovieList
+        movies={movies}
+        onToggleWatched={handleToggleWatched}
+        onDelete={handleDeleteMovie}
+      />
     </Layout>
   );
 }
