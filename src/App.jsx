@@ -1,11 +1,22 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Layout from "./layouts/Layout";
 import MovieList from "./components/MovieList";
 import AddMovieForm from "./components/AddMovieForm";
 import initialMovies from "./data/movies";
 
 export default function App() {
-  const [movies, setMovies] = useState(initialMovies);
+ const [movies, setMovies] = useState(() => {
+  const saved = localStorage.getItem("movies");
+  return saved ? JSON.parse(saved) : initialMovies;
+});
+
+useEffect(() => {
+  localStorage.setItem("movies", JSON.stringify(movies));
+}, [movies]);
+
+useEffect(() => {
+  document.title = `Movie Watchlist (${movies.length})`;
+}, [movies.length]);
 
   const handleAddMovie = (newMovie) => {
     setMovies([...movies, newMovie]);
